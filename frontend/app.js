@@ -88,10 +88,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const data = await response.json();
             console.log('Jogos gerados:', data);
-            exibirJogos(data.jogos);
+            if (data.jogos && data.jogos.length > 0) {
+                console.log('Chamando exibirJogos');
+                exibirJogos(data.jogos);
+            } else {
+                console.error('Nenhum jogo retornado do backend');
+                mostrarErro('O backend não retornou jogos. Verifique o console do servidor.');
+            }
         } catch (error) {
-            console.error('Erro:', error);
-            mostrarErro(`Erro ao gerar jogos: ${error.message}`);
+            console.error('Erro detalhado no fetch:', error);
+            mostrarErro(`Erro ao comunicar com o backend: ${error.message}`);
         } finally {
             loadingSpinner.style.display = 'none';
             btnGerar.disabled = false;
